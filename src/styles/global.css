@@ -55,7 +55,7 @@
   /* The header's bottom line and the footer's top line: 2px, gold fading into #FF7A1F, 60% opacity. */
   --rule-gold: linear-gradient(90deg, rgba(255, 194, 119, .6), rgba(255, 122, 31, .6) 24%, rgba(255, 122, 31, .6));
 
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Instrument Serif', 'Old Standard TT', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --page-pad: 32px;
   --page-max: 1280px;

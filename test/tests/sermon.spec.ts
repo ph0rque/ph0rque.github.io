@@ -38,7 +38,7 @@ test.describe('Ambient Bible Immersion', () => {
     await expect(page.getByText('План, инструкции и десять списков для чтения.', { exact: false })).toBeVisible();
     await expect(page.getByText('Читайте или слушайте Библию.', { exact: true })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-    await expect(page.locator('body > header')).toHaveCount(0);
+    await expect(page.locator('body > header')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body > footer')).toHaveAttribute('lang', 'en');
     await expect(page).toHaveTitle('Ежедневное погружение в Библию - Andrew Shindyapin');
     await expect(russian).toHaveAttribute('aria-selected', 'true');
@@ -102,10 +102,10 @@ test.describe('Ambient Bible Immersion', () => {
     await expect(page.getByRole('tablist')).toBeHidden();
   });
 
-  test('hides the sermon header and links every footer to the homepage', async ({ page }) => {
+  test('shows the site header everywhere and links every footer to the homepage', async ({ page }) => {
     for (const path of [route, '/sermons', '/sermons/', '/', '/about/', '/contact/']) {
       await page.goto(path);
-      await expect(page.locator('body > header')).toHaveCount(path.startsWith('/sermons') ? 0 : 1);
+      await expect(page.locator('body > header')).toHaveCount(1);
       await expect(page.locator('footer').getByRole('link', { name: 'Andrew Shindyapin', exact: true })).toHaveAttribute(
         'href', 'https://andrew.shindyapin.com/',
       );

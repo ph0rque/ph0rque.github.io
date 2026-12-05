@@ -9,7 +9,7 @@ const projects = [
   { slug: 'makedealcrm', title: 'MakeDealCRM', closing: 'The app has since been retired. The demo survives.' },
 ];
 
-const pages = ['/', '/about/', '/contact/', ...projects.map((p) => `/work/${p.slug}/`)];
+const pages = ['/', '/about/', '/contact/', ...projects.map((p) => `/work/${p.slug}/`), '/sermons/', '/sermons/ambient-bible-immersion/'];
 
 test.describe('Redesign', () => {
   test('every page has the 2px orange header and footer lines and its own description', async ({ page }) => {

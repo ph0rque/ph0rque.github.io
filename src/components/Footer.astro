@@ -2,13 +2,11 @@
 import Icon from './Icon.astro';
 
 export interface Props {
-  /** compact: only the copyright line, for pages outside the portfolio (the sermons). */
+  /** compact: only the copyright line. */
   variant?: 'full' | 'compact';
 }
 
-const path = Astro.url.pathname;
-const isSermonPage = path === '/sermons' || path.startsWith('/sermons/');
-const { variant = isSermonPage ? 'compact' : 'full' } = Astro.props;
+const { variant = 'full' } = Astro.props;
 const year = new Date().getFullYear();
 
 const elsewhere = [

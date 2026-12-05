@@ -3,7 +3,6 @@ import ThemeToggle from './ThemeToggle.astro';
 import Icon from './Icon.astro';
 
 const path = Astro.url.pathname.replace(/index\.html$/, '');
-const isSermonPage = path === '/sermons' || path.startsWith('/sermons/');
 const isHome = path === '/';
 const section = path.startsWith('/work/') ? 'work' : path.startsWith('/about') ? 'about' : path.startsWith('/contact') ? 'contact' : null;
 
@@ -17,56 +16,52 @@ const links = [
 const current = (key: string) => (section === key ? (key === 'work' ? 'true' : 'page') : undefined);
 ---
 
-{!isSermonPage && (
-  <>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" data-site-header lang="en">
-      <div class="row">
-        <div class="brand">
-          <a class="phx" href="/" aria-label="Andrew Shindyapin, home" data-phoenix>
-            <span class="phx-flare" aria-hidden="true"></span>
-            <img class="phx-img phx-on-light" src="/logo.svg" alt="" width="107" height="160" decoding="async" />
-            <img class="phx-img phx-on-dark" src="/logo-dark.svg" alt="" width="107" height="160" decoding="async" />
-            <span class="phx-embers" aria-hidden="true">
-              <span class="ember ember-1"></span>
-              <span class="ember ember-2"></span>
-              <span class="ember ember-3"></span>
-              <span class="ember ember-4"></span>
-            </span>
-          </a>
-          <a class="name" href="/" tabindex="-1">
-            <span class="name-full">Andrew Shindyapin</span>
-            <span class="name-short" aria-hidden="true">Andrew</span>
-          </a>
-        </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-site-header lang="en">
+  <div class="row">
+    <div class="brand">
+      <a class="phx" href="/" aria-label="Andrew Shindyapin, home" data-phoenix>
+        <span class="phx-flare" aria-hidden="true"></span>
+        <img class="phx-img phx-on-light" src="/logo.svg" alt="" width="107" height="160" decoding="async" />
+        <img class="phx-img phx-on-dark" src="/logo-dark.svg" alt="" width="107" height="160" decoding="async" />
+        <span class="phx-embers" aria-hidden="true">
+          <span class="ember ember-1"></span>
+          <span class="ember ember-2"></span>
+          <span class="ember ember-3"></span>
+          <span class="ember ember-4"></span>
+        </span>
+      </a>
+      <a class="name" href="/" tabindex="-1">
+        <span class="name-full">Andrew Shindyapin</span>
+        <span class="name-short" aria-hidden="true">Andrew</span>
+      </a>
+    </div>
 
-        <nav class="nav" aria-label="Main">
-          <ul class="nav-links">
-            {links.map((link) => (
-              <li><a href={link.href} aria-current={current(link.key)}>{link.label}</a></li>
-            ))}
-          </ul>
-          <span class="nav-gap" aria-hidden="true"></span>
-          <ThemeToggle />
-          <button type="button" class="menu-button" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-            <Icon name="menu" size={22} class="icon-open" />
-            <Icon name="close" size={22} class="icon-close" />
-          </button>
-        </nav>
-      </div>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-links">
+        {links.map((link) => (
+          <li><a href={link.href} aria-current={current(link.key)}>{link.label}</a></li>
+        ))}
+      </ul>
+      <span class="nav-gap" aria-hidden="true"></span>
+      <ThemeToggle />
+      <button type="button" class="menu-button" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <Icon name="menu" size={22} class="icon-open" />
+        <Icon name="close" size={22} class="icon-close" />
+      </button>
+    </nav>
+  </div>
 
-      <div id="site-menu" class="menu-panel" data-menu-panel hidden>
-        <ul>
-          {links.map((link) => (
-            <li><a href={link.href} aria-current={current(link.key)}>{link.label}</a></li>
-          ))}
-        </ul>
-      </div>
+  <div id="site-menu" class="menu-panel" data-menu-panel hidden>
+    <ul>
+      {links.map((link) => (
+        <li><a href={link.href} aria-current={current(link.key)}>{link.label}</a></li>
+      ))}
+    </ul>
+  </div>
 
-      <span class="perch" aria-hidden="true"></span>
-    </header>
-  </>
-)}
+  <span class="perch" aria-hidden="true"></span>
+</header>
 
 <style>
   .site-header {
