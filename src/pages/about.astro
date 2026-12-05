@@ -3,7 +3,6 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
-import Icon from '@components/Icon.astro';
 import portrait from '../assets/about/andrew-shindyapin.jpg';
 
 const history = [
@@ -13,12 +12,6 @@ const history = [
   { term: 'Training', detail: 'Gauntlet AI, Cohort II AI Champion, summer 2025: ten weeks at 80+ hours each. Sleep was deferred.' },
   { term: 'Education', detail: 'Penn State, B.S. in Materials Science and Engineering, 2004. Thesis: synthesis of silicon nanowires. They were very small.' },
   { term: 'Notable gifts', detail: 'Candor at industrial scale, irreverence deployed strategically, and a humility so profound I mention it only on websites.' },
-];
-
-const elsewhere = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/andreishindyapin/' },
-  { label: 'GitHub', href: 'https://github.com/ph0rque' },
-  { label: 'X', href: 'https://x.com/ph0rque' },
 ];
 ---
 
@@ -53,15 +46,6 @@ const elsewhere = [
             </div>
           ))}
         </dl>
-        <div class="actions">
-          <a class="btn btn-pri" href="/contact/">Let's chat!</a>
-          {elsewhere.map((link) => (
-            <a class="btn btn-sec" href={link.href} rel="me">
-              {link.label}
-              <Icon name="arrow-up-right" />
-            </a>
-          ))}
-        </div>
       </div>
     </div>
   </main>
@@ -131,11 +115,6 @@ const elsewhere = [
   .row dd {
     margin: 0;
     color: var(--fg-strong);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
   }
 
   @media (max-width: 700px) {

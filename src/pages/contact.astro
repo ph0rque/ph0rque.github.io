@@ -2,16 +2,9 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
-import Icon from '@components/Icon.astro';
 
 // Messages go through Formspree, so no email address appears anywhere on the page.
 const formAction = 'https://formspree.io/f/xanbjpvz';
-
-const elsewhere = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/andreishindyapin/' },
-  { label: 'GitHub', href: 'https://github.com/ph0rque' },
-  { label: 'X', href: 'https://x.com/ph0rque' },
-];
 ---
 
 <BaseLayout
@@ -45,16 +38,6 @@ const elsewhere = [
         <button class="btn btn-pri send" type="submit">Dispatch message</button>
         <p class="note" data-form-status role="status" aria-live="polite">I reply within a reasonable time, barring unforeseen heroics.</p>
       </form>
-
-      <div class="elsewhere">
-        <span>Or find me on</span>
-        {elsewhere.map((link) => (
-          <a href={link.href} rel="me">
-            {link.label}
-            <Icon name="arrow-up-right" />
-          </a>
-        ))}
-      </div>
     </div>
   </main>
 
@@ -128,25 +111,6 @@ const elsewhere = [
   }
   .note[data-state='error'] { color: var(--accent); }
 
-  .elsewhere {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 20px;
-    margin-top: 20px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-  .elsewhere span { color: var(--fg-muted); }
-  .elsewhere a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
 
   @media (max-width: 700px) {
     .contact { padding: 104px 0 96px; }
