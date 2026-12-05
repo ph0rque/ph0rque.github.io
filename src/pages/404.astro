@@ -4,24 +4,54 @@ import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 ---
 
-<BaseLayout title="404 - Page Not Found">
+<BaseLayout title="Not found - Andrew Shindyapin" description="This page does not exist. The rest of the site survives." canonical={false}>
+  <meta slot="head" name="robots" content="noindex" />
   <Header />
-  
-  <main class="flex-1 pt-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto pb-20">
-    <div class="py-24 text-center">
-      <h1 class="text-8xl font-bold text-gray-300 dark:text-gray-700">404</h1>
-      <h2 class="text-3xl font-semibold mt-4 mb-6">Page Not Found</h2>
-      <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
-        Sorry, the page you're looking for doesn't exist.
-      </p>
-      <a 
-        href="/"
-        class="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
-      >
-        Go Back Home
-      </a>
+
+  <main id="main" class="missing">
+    <div class="wrap column">
+      <p class="code">404</p>
+      <h1 class="serif title">Not found.</h1>
+      <p class="lede">This page has either been retired or never existed. The rest of the site survives.</p>
+      <div class="actions">
+        <a class="btn btn-pri" href="/">Return home</a>
+        <a class="btn btn-sec" href="/#work">Survey the works</a>
+      </div>
     </div>
   </main>
-  
+
   <Footer />
 </BaseLayout>
+
+<style>
+  .missing { padding: 136px 0; }
+  .column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .code {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--accent);
+  }
+  .title {
+    margin: 0;
+    font-size: clamp(64px, 9vw, 128px);
+    line-height: .9;
+  }
+  .lede {
+    margin: 0;
+    max-width: 560px;
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--fg-strong);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  @media (max-width: 700px) {
+    .missing { padding: 104px 0 96px; }
+  }
+</style>

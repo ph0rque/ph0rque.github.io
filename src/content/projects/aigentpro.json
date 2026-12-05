@@ -1,12 +1,32 @@
 {
   "title": "AigentPro",
-  "description": "A comprehensive Electron app for real estate professionals featuring AI-powered document generation, negotiation support, and secure document management.",
-  "fullDescription": "AIgent Pro is a production-ready Electron application designed for real estate professionals to streamline offer preparation, negotiation support, and document management. It features advanced role-based authentication with agent verification and client onboarding, AI-powered document generation using GPT-4 for creating context-aware cover letters and negotiation strategies, and professional document management with customizable branding. The platform includes negotiation support tools with interactive dashboards and AI-powered strategy recommendations, secure document sharing with granular permissions and analytics, and a mobile-responsive design optimized for field agents with offline capabilities. AIgent Pro integrates cutting-edge AI capabilities with practical real estate workflows to help agents work more efficiently and close deals faster.",
+  "summary": "For real estate professionals: offer preparation, AI negotiation strategy, GPT-4 cover letters, secure document sharing and client onboarding. Works offline, unlike most negotiators.",
+  "lede": "AigentPro is a desktop app for real estate agents that prepares the offer, drafts the cover letter and proposes a negotiation strategy before the coffee is cold.",
+  "description": "AigentPro, a desktop app for real estate agents built solo at Gauntlet AI: offer preparation, GPT-4 cover letters, negotiation strategy and secure sharing.",
+  "week": 4,
+  "sections": [
+    {
+      "heading": "The problem",
+      "body": "A competitive offer is part paperwork, part persuasion and part strategy, usually assembled late at night from several different tools. Agents need one place that does all three."
+    },
+    {
+      "heading": "What I built",
+      "body": "I built it solo as an Electron app in TypeScript, React and Firebase, with agent verification, client onboarding, branded document management and secure sharing with granular permissions."
+    },
+    {
+      "heading": "How the AI helps",
+      "body": "GPT-4 drafts context-aware cover letters and negotiation strategies, and an interactive dashboard recommends the next move. The agent keeps the final say, as is customary."
+    }
+  ],
   "technologies": ["Desktop App (Electron)", "Firebase", "TypeScript", "React"],
   "url": "https://docs.google.com/presentation/d/15RaHZz4XRb-GnRYkVsE0GpVHh_p07rNnZmp_UB-6D2o/edit",
   "urlType": "presentation",
-  "videoThumbnail": "/project-images/aigentpro.gif",
-  "featured": false,
+  "cover": {
+    "src": "../../assets/projects/aigentpro.jpg",
+    "alt": "AigentPro new buyer lead form",
+    "shape": "tall",
+    "glow": "amber"
+  },
   "order": 4,
   "publishedAt": "2025-07-13"
 }

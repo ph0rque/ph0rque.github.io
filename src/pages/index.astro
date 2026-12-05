@@ -1,17 +1,227 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Header from '@components/Header.astro';
-import ProjectGrid from '@components/ProjectGrid.astro';
 import Footer from '@components/Footer.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import Icon from '@components/Icon.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const stats = [
+  { figure: '2 million', note: 'first-day unique visitors to america.gov, which I helped launch' },
+  { figure: '480 million', note: 'interactions that same day. I did not count them.' },
+  { figure: 'Four', note: 'SI engineers led to ship a major feature. Some returned.' },
+  { figure: '80+ hours', note: 'per week, for ten weeks, at Gauntlet AI. Voluntarily.' },
+];
 ---
 
-<BaseLayout title="Andrew Shindyapin Portfolio">
+<BaseLayout
+  title="Andrew Shindyapin - Finite in most dimensions"
+  description="Andrew Shindyapin builds software, leads SI engineers and helped launch america.gov. Six apps built solo at Gauntlet AI, presented with appropriate modesty."
+>
   <Header />
-  
-  <main class="flex-1 pt-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-20">
-    <h1 class="sr-only">Portfolio Projects</h1>
-    <ProjectGrid />
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="ghost ghost-on-light" src="/logo.svg" alt="" aria-hidden="true" width="564" height="840" decoding="async" />
+      <img class="ghost ghost-on-dark" src="/logo-dark.svg" alt="" aria-hidden="true" width="564" height="840" decoding="async" />
+      <div class="wrap hero-inner">
+        <h1 id="hero-title" class="serif hero-title">Finite in<br />most dimensions.</h1>
+        <p class="hero-lede">Andrew Shindyapin builds software, leads SI engineers, and eagerly looks forward to everything sad coming untrue.</p>
+        <div class="hero-actions">
+          <a class="btn btn-pri" href="#work">Survey the works</a>
+          <a class="btn btn-sec" href="/contact/">Let's chat!</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="By the numbers">
+      <dl class="stats">
+        {stats.map((stat) => (
+          <div class="stat">
+            <dt class="serif">{stat.figure}</dt>
+            <dd>{stat.note}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="wrap statement-section" aria-label="In brief">
+      <p class="serif statement">
+        I am a dynamic figure, often seen building software with SI at an <span class="kw"><span class="glyph" aria-hidden="true"><Icon name="bolt" class="glyph-bolt" /></span>unreasonable</span> pace, modernizing government systems, and practicing <span class="kw"><span class="glyph" aria-hidden="true"><Icon name="rocket" /></span>rocket</span> surgery. <span class="quiet">I studied <span class="kw"><span class="glyph" aria-hidden="true"><Icon name="atom" /></span>materials</span> science formally, software informally, and habit-building subconsciously.</span>
+      </p>
+    </section>
+
+    <section id="work" class="wrap work" aria-labelledby="work-title">
+      <div class="work-head">
+        <h2 id="work-title" class="serif work-title">Collected works.</h2>
+        <p class="work-note">Six apps from ten weeks at Gauntlet AI, published in June and July 2025. Five have demo videos. One prefers slides.</p>
+      </div>
+      <div class="grid">
+        {projects.map((project, index) => <ProjectCard project={project} eager={index < 2} />)}
+      </div>
+    </section>
   </main>
-  
+
   <Footer />
 </BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 168px 0 96px;
+  }
+  .ghost {
+    position: absolute;
+    right: -60px;
+    top: -40px;
+    width: auto;
+    height: clamp(600px, 58.4vw, 840px);
+    max-width: none;
+    opacity: var(--ghost-rest);
+    pointer-events: none;
+    user-select: none;
+  }
+  .ghost-on-dark { display: none; }
+  :global(.dark) .ghost-on-light { display: none; }
+  :global(.dark) .ghost-on-dark { display: block; }
+  @media (max-width: 900px) {
+    .ghost,
+    :global(.dark) .ghost-on-dark { display: none; }
+  }
+
+  .hero-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: clamp(58px, 10.84vw, 156px);
+    line-height: .9;
+  }
+  .hero-lede {
+    margin: 0;
+    max-width: 640px;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--fg-strong);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .stats {
+    margin: 0;
+    padding-bottom: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px 24px 0 0;
+  }
+  .stat dt {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+  .stat dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--fg-muted);
+  }
+
+  .statement-section { padding-top: 128px; padding-bottom: 120px; }
+  .statement {
+    margin: 0 auto;
+    max-width: 1180px;
+    font-size: clamp(34px, 4.45vw, 64px);
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .quiet { color: var(--fg-quiet); }
+
+  /* Each icon is bound to the word after it, sits on the baseline and stands as tall as a capital,
+     so it never breaks away from its word or changes the line spacing. */
+  .kw { white-space: nowrap; }
+  .glyph {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: .72em;
+    height: .72em;
+    margin: 0 .14em 0 .02em;
+    vertical-align: baseline;
+    border: 1px solid var(--ring);
+    border-radius: 50%;
+    color: var(--accent);
+  }
+  .glyph :global(svg) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: .48em;
+    height: .48em;
+    transform: translate(-50%, -50%);
+  }
+  .glyph :global(svg.glyph-bolt) { width: .46em; height: .46em; }
+
+  .work { padding-top: 24px; padding-bottom: 136px; }
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 48px;
+    margin-bottom: 48px;
+  }
+  .work-title {
+    margin: 0;
+    font-size: clamp(52px, 6.12vw, 88px);
+    line-height: .95;
+  }
+  .work-note {
+    margin: 0 0 8px;
+    max-width: 400px;
+    color: var(--fg-muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    gap: 28px;
+  }
+
+  @media (max-width: 999px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 559px) {
+    .stats { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 700px) {
+    .hero { padding: 100px 0 64px; }
+    .hero-inner { gap: 20px; }
+    .hero-lede { font-size: 18px; }
+    .hero-actions {
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .statement-section { padding-top: 88px; padding-bottom: 88px; }
+    .work { padding-bottom: 96px; }
+    .work-head { margin-bottom: 32px; }
+  }
+</style>

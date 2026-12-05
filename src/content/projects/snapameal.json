@@ -1,11 +1,32 @@
 {
   "title": "SnapAMeal",
-  "description": "An AI-powered health and wellness social platform with intelligent meal recognition, personalized coaching, and community features.",
-  "fullDescription": "Developed during Week 2 of the Gauntlet AI intensive program, SnapAMeal is an advanced AI-powered health and wellness social platform built with Flutter and Firebase, featuring revolutionary intelligent meal recognition, comprehensive health tracking, personalized AI coaching, community features, and cutting-edge nutritional analysis. Originally inspired by Snapchat's social mechanics, SnapAMeal has evolved into a complete health transformation platform with state-of-the-art meal analysis capabilities.",
+  "summary": "For people tracking their health. It recognizes meals from photos, analyzes nutrition, and adds AI coaching and community, inspired by Snapchat's social mechanics.",
+  "lede": "SnapAMeal is a health and wellness app that recognizes a meal from a photo, works out what is in it, and coaches you on what to do about that.",
+  "description": "SnapAMeal, a health and wellness app built solo at Gauntlet AI: photograph a meal for recognition, nutrition analysis, AI coaching and community features.",
+  "week": 2,
+  "sections": [
+    {
+      "heading": "The problem",
+      "body": "Tracking what you eat works, and almost nobody keeps doing it. Typing every ingredient into a log is a chore, and chores are abandoned by Thursday."
+    },
+    {
+      "heading": "What I built",
+      "body": "I built it solo in Flutter and Firebase. You photograph a meal and get recognition, nutritional analysis and health tracking, plus community features borrowed, with respect, from Snapchat's social mechanics."
+    },
+    {
+      "heading": "How the AI helps",
+      "body": "The AI recognizes the meal, analyzes its nutrition and coaches you personally, with the OpenAI API and Pinecone behind it. The photo does the typing."
+    }
+  ],
   "technologies": ["Mobile App", "Dart", "Flutter", "Firebase", "Pinecone", "OpenAI API"],
   "url": "https://youtu.be/CkPnCQIdlMg",
   "urlType": "video",
-  "featured": true,
+  "cover": {
+    "src": "../../assets/projects/snapameal.jpg",
+    "alt": "SnapAMeal photo picker on a phone",
+    "shape": "tall",
+    "glow": "violet"
+  },
   "order": 2,
   "publishedAt": "2025-06-29"
 }
