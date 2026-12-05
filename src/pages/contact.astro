@@ -1,25 +1,169 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Header from '@components/Header.astro';
-import ContactForm from '@components/ContactForm';
 import Footer from '@components/Footer.astro';
+
+// Messages go through Formspree, so no email address appears anywhere on the page.
+const formAction = 'https://formspree.io/f/xanbjpvz';
 ---
 
-<BaseLayout title="Contact - Andrew Shindyapin">
+<BaseLayout
+  title="Contact - Andrew Shindyapin"
+  description="Petitions are welcome on AI, software, product work, and problems widely considered unsolvable. Send Andrew Shindyapin a message."
+>
   <Header />
-  
-  <main class="flex-1 pt-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto pb-20">
-    <div class="py-12">
-      <h1 class="text-4xl font-bold mb-8 text-center">Get In Touch</h1>
-      
-      <p class="text-lg text-gray-600 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
-        Have a project in mind or want to collaborate? I'd love to hear from you. 
-        Send me a message and I'll get back to you as soon as possible.
-      </p>
-      
-      <ContactForm client:load />
+
+  <main id="main" class="contact">
+    <div class="wrap column">
+      <h1 class="serif title">Let's chat!</h1>
+      <p class="lede">Petitions are welcome on AI, software, product work, and problems widely considered unsolvable. I read every message personally, there being no staff.</p>
+
+      <form class="form" action={formAction} method="POST" data-contact-form>
+        <div class="field">
+          <label for="name">Name</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea class="input" id="message" name="message" rows="6" required></textarea>
+        </div>
+        <div class="trap" aria-hidden="true">
+          <label for="company">Leave this empty</label>
+          <input id="company" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button class="btn btn-pri send" type="submit">Dispatch message</button>
+        <p class="note" data-form-status role="status" aria-live="polite">I reply within a reasonable time, barring unforeseen heroics.</p>
+      </form>
     </div>
   </main>
-  
+
   <Footer />
 </BaseLayout>
+
+<style>
+  .contact { padding: 136px 0; }
+  .column {
+    max-width: calc(620px + 2 * var(--page-pad));
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .title {
+    margin: 0;
+    font-size: clamp(64px, 7.23vw, 104px);
+    line-height: .92;
+  }
+  .lede {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--fg-strong);
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field label {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--field-border);
+    background: var(--field-bg);
+    color: var(--fg);
+    font: 400 16px var(--font-sans);
+  }
+  textarea.input { resize: vertical; }
+  .input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .send { align-self: flex-start; }
+  .send[disabled] { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
+  .note {
+    margin: 0;
+    font-size: 15px;
+    color: var(--fg-muted);
+  }
+  .note[data-state='error'] { color: var(--accent); }
+
+
+  @media (max-width: 700px) {
+    .contact { padding: 104px 0 96px; }
+    .lede { font-size: 19px; }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const status = form?.querySelector<HTMLElement>('[data-form-status]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const fields = Array.from(form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.input') ?? []);
+  const idleNote = status?.textContent ?? '';
+
+  // `required` accepts a field of spaces, so check for real content too.
+  for (const field of fields) {
+    field.addEventListener('input', () => field.setCustomValidity(''));
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!status || !button) return;
+    const blank = fields.find((field) => field.value.trim() === '');
+    if (blank) {
+      blank.setCustomValidity('Please fill in this field.');
+      blank.reportValidity();
+      return;
+    }
+
+    const payload = new FormData(form);
+    // Hold the fields while the message is in flight, so nothing typed now is lost or left unsent.
+    for (const field of fields) field.readOnly = true;
+    button.disabled = true;
+    button.textContent = 'Dispatching…';
+    status.removeAttribute('data-state');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: payload,
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error(`Status ${response.status}`);
+      form.reset();
+      status.textContent = 'Message dispatched. A reply will follow within a reasonable time.';
+      status.dataset.state = 'sent';
+    } catch {
+      status.textContent = 'The message did not go out. Please try again in a moment.';
+      status.dataset.state = 'error';
+    } finally {
+      for (const field of fields) field.readOnly = false;
+      button.disabled = false;
+      button.textContent = 'Dispatch message';
+      if (status.dataset.state !== 'error' && status.dataset.state !== 'sent') status.textContent = idleNote;
+    }
+  });
+</script>

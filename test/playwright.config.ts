@@ -21,8 +21,10 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: 'npm run dev',
+    // The production build: the sitemap and optimized images only exist there.
+    command: 'npm run build && npm run preview -- --port 4322',
     port: 4322,
+    timeout: 180_000,
     reuseExistingServer: !process.env.CI,
   },
 });

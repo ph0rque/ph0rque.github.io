@@ -1,48 +1,86 @@
 ---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
+import serifFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import sansFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 export interface Props {
   title: string;
   description?: string;
+  /** Path of the share image, relative to the site root. */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article' | 'profile';
+  /** Set to false on pages that should not name a canonical address (the 404 page). */
+  canonical?: boolean;
 }
 
-const { title, description = 'Portfolio showcasing projects from Gauntlet AI' } = Astro.props;
+const {
+  title,
+  description = 'Andrew Shindyapin builds software, leads AI engineers, and eagerly looks forward to everything sad coming untrue.',
+  image = '/og.jpg',
+  imageAlt = 'Finite in most dimensions. Andrew Shindyapin, beside a phoenix perched on a gold line.',
+  type = 'website',
+  canonical: hasCanonical = true,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://andrew.shindyapin.com');
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {hasCanonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#FAFAFC" data-theme-color />
     <meta name="generator" content={Astro.generator} />
-    
-    <!-- Open Graph tags -->
+
+    <meta property="og:site_name" content="Andrew Shindyapin" />
+    <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    
-    <title>{title}</title>
-    
+    {hasCanonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ph0rque" />
+    <meta name="twitter:creator" content="@ph0rque" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+
     <script is:inline>
-      // Check for saved theme preference or default to light mode
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
+      // Apply the saved theme, or the system preference, before the first paint.
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'light';
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        var bar = document.querySelector('meta[data-theme-color]');
+        if (bar) bar.setAttribute('content', theme === 'dark' ? '#0B0E17' : '#FAFAFC');
       })();
-      
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
     </script>
+    <slot name="head" />
   </head>
-  <body class="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors flex flex-col">
+  <body>
     <slot />
   </body>
 </html>

@@ -1,18 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://ph0rque.github.io',
-  integrations: [react({
-    include: ['**/react/*', '**/*.tsx', '**/*.jsx']
-  })],
+  site: 'https://andrew.shindyapin.com',
+  integrations: [sitemap()],
   vite: {
-    plugins: [tailwindcss()],
-    optimizeDeps: {
-      include: ['react', 'react-dom', 'react/jsx-runtime']
-    }
+    plugins: [tailwindcss()]
   }
 });

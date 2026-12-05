@@ -1,129 +1,390 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import Icon from './Icon.astro';
 
-const navItems = [
-  { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' }
+const path = Astro.url.pathname.replace(/index\.html$/, '');
+const isSermonPage = path === '/sermons' || path.startsWith('/sermons/');
+const isHome = path === '/';
+const section = path.startsWith('/work/') ? 'work' : path.startsWith('/about') ? 'about' : path.startsWith('/contact') ? 'contact' : null;
+
+const links = [
+  { key: 'work', label: 'Work', href: isHome ? '#work' : '/#work' },
+  { key: 'about', label: 'About', href: '/about/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
 ];
 
-const currentPath = Astro.url.pathname;
-const isSermonPage = currentPath === '/sermons' || currentPath.startsWith('/sermons/');
-
-// Helper function to check if current path matches nav item
-const isActive = (href: string) => {
-  const cleanPath = currentPath.endsWith('/') && currentPath !== '/'
-    ? currentPath.slice(0, -1) 
-    : currentPath;
-  const cleanHref = href.endsWith('/') && href !== '/'
-    ? href.slice(0, -1) 
-    : href;
-  return cleanPath === cleanHref;
-};
+// A project page sits inside Work, so Work is marked as the current section there.
+const current = (key: string) => (section === key ? (key === 'work' ? 'true' : 'page') : undefined);
 ---
 
-{!isSermonPage && <header lang="en" class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-end justify-between h-20 py-2">
-      <!-- Logo/Name -->
-      <a href="/" class="flex items-end space-x-3 text-xl font-semibold hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
-        <span class="logo-ignite -mb-16">
-          <img 
-            src="/logo.svg"
-            data-site-logo
-            data-logo-light="/logo.svg"
-            data-logo-dark="/logo-dark.svg"
-            alt="Andrew Shindyapin logo" 
-            class="h-40 w-auto"
-            loading="lazy"
-            decoding="async"
-          />
-        </span>
-        <span class="pb-1 text-lg sm:text-xl font-semibold">
-          <span class="inline sm:hidden">Andrew</span>
-          <span class="hidden sm:inline whitespace-nowrap">Andrew Shindyapin</span>
-        </span>
-      </a>
-      
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8">
-        {navItems.map(item => (
-          <a 
-            href={item.href} 
-            class={`text-sm font-medium transition-colors hover:text-gray-600 dark:hover:text-gray-300 ${
-              isActive(item.href) ? 'text-gray-900 dark:text-gray-100' : 'text-gray-500 dark:text-gray-400'
-            }`}
-          >
-            {item.label}
+{!isSermonPage && (
+  <>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header lang="en">
+      <div class="row">
+        <div class="brand">
+          <a class="phx" href="/" aria-label="Andrew Shindyapin, home" data-phoenix>
+            <span class="phx-flare" aria-hidden="true"></span>
+            <img class="phx-img phx-on-light" src="/logo.svg" alt="" width="107" height="160" decoding="async" />
+            <img class="phx-img phx-on-dark" src="/logo-dark.svg" alt="" width="107" height="160" decoding="async" />
+            <span class="phx-embers" aria-hidden="true">
+              <span class="ember ember-1"></span>
+              <span class="ember ember-2"></span>
+              <span class="ember ember-3"></span>
+              <span class="ember ember-4"></span>
+            </span>
           </a>
-        ))}
-        <ThemeToggle />
+          <a class="name" href="/" tabindex="-1">
+            <span class="name-full">Andrew Shindyapin</span>
+            <span class="name-short" aria-hidden="true">Andrew</span>
+          </a>
+        </div>
+
+        <nav class="nav" aria-label="Main">
+          <ul class="nav-links">
+            {links.map((link) => (
+              <li><a href={link.href} aria-current={current(link.key)}>{link.label}</a></li>
+            ))}
+          </ul>
+          <span class="nav-gap" aria-hidden="true"></span>
+          <ThemeToggle />
+          <button type="button" class="menu-button" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+            <Icon name="menu" size={22} class="icon-open" />
+            <Icon name="close" size={22} class="icon-close" />
+          </button>
+        </nav>
       </div>
-      
-      <!-- Mobile Menu Button -->
-      <div class="flex md:hidden items-center space-x-4">
-        <ThemeToggle />
-        <button
-          id="mobile-menu-button"
-          type="button"
-          class="p-2 rounded-md text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
-          aria-label="Toggle menu"
-        >
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+
+      <div id="site-menu" class="menu-panel" data-menu-panel hidden>
+        <ul>
+          {links.map((link) => (
+            <li><a href={link.href} aria-current={current(link.key)}>{link.label}</a></li>
+          ))}
+        </ul>
       </div>
-    </div>
-  </nav>
-  
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 ml-[20%] w-[80%]">
-    <div class="px-4 py-2 space-y-1">
-      {navItems.map(item => (
-        <a 
-          href={item.href} 
-          class={`block px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 ${
-            isActive(item.href)
-              ? 'text-gray-900 dark:text-gray-100 bg-gray-50 dark:bg-gray-800' 
-              : 'text-gray-500 dark:text-gray-400'
-          }`}
-        >
-          {item.label}
-        </a>
-      ))}
-    </div>
-  </div>
-</header>}
+
+      <span class="perch" aria-hidden="true"></span>
+    </header>
+  </>
+)}
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    background: var(--header-bg);
+    border-bottom: 2px solid rgba(255, 122, 31, .6);
+    border-image: var(--rule-gold) 1;
+  }
+
+  /* As on the live site: the header row is 1280px including its side padding,
+     so the phoenix sits 32px inside the page content's left edge on wide screens. */
+  .row {
+    box-sizing: border-box;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-pad);
+    height: var(--header-h);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  /*
+   * The phoenix perches on the header's bottom edge, as on the live site:
+   * 160px tall, with the line crossing it at 65% of its height and the tail hanging below.
+   */
+  .phx {
+    position: relative;
+    flex: none;
+    display: block;
+    width: 107px;
+    height: 160px;
+    margin-bottom: -56px;
+    border-radius: 12px;
+  }
+
+  .phx-img {
+    position: relative;
+    display: block;
+    width: 107px;
+    height: 160px;
+    max-width: none;
+    filter: drop-shadow(0 6px 14px rgba(255, 111, 0, .22));
+    transition: filter .3s;
+  }
+  /* The bird's box starts above the page, so the focus ring is drawn around the visible part. */
+  .phx:focus-visible { outline: none; }
+  .phx:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 20px -6px 4px;
+    border-radius: 14px;
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+  }
+  .phx:hover .phx-img { filter: brightness(1.08) drop-shadow(0 6px 14px rgba(255, 140, 50, .35)); }
+  .phx-on-dark { display: none; }
+  :global(.dark) .phx-on-light { display: none; }
+  :global(.dark) .phx-on-dark { display: block; }
+
+  .name {
+    padding-bottom: 24px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--fg);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .name:hover { color: var(--fg); }
+  .name-short { display: none; }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-bottom: 16px;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav-links a,
+  .menu-panel a {
+    display: block;
+    padding: 13px 16px;
+    border-radius: 999px;
+    color: var(--fg-nav);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+  .nav-links a:hover,
+  .menu-panel a:hover {
+    color: var(--fg);
+    background: var(--tint);
+  }
+  .nav-links a[aria-current],
+  .menu-panel a[aria-current] { color: var(--fg); }
+  .nav-gap { width: 8px; }
+
+  .menu-button {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--fg);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .menu-button :global(.icon-close) { display: none; }
+  .menu-button[aria-expanded='true'] :global(.icon-open) { display: none; }
+  .menu-button[aria-expanded='true'] :global(.icon-close) { display: block; }
+
+  .menu-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: var(--page-pad);
+    width: min(260px, calc(100% - 2 * var(--page-pad)));
+    box-sizing: border-box;
+    padding: 8px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .45);
+  }
+  .menu-panel ul { margin: 0; padding: 0; list-style: none; }
+  .menu-panel a {
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 17px;
+  }
+
+  @media (max-width: 760px) {
+    .nav-links,
+    .nav-gap { display: none; }
+    .menu-button { display: inline-flex; }
+    .name-full {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .name-short { display: inline; }
+  }
+  @media (min-width: 761px) {
+    .menu-panel { display: none; }
+  }
+</style>
+
+<style is:global>
+  /* Phoenix effect: the bird stays put, brightens and glows; a flare fades behind it,
+     a gold streak runs along the header line, and four embers rise from the tail. */
+  .phx-flare {
+    position: absolute;
+    inset: -14% -42%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 42% 42%, var(--flare-core), rgba(255, 140, 60, .2) 44%, transparent 70%);
+    filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .site-header .perch {
+    --x: var(--perch-x, 9%);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent calc(var(--x) - 8%), #FFF1D6 var(--x), #FFD08A calc(var(--x) + 12%), transparent calc(var(--x) + 38%));
+    filter: drop-shadow(0 0 5px rgba(255, 170, 80, .9));
+    transform-origin: var(--x) 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .phx-embers { position: absolute; inset: 0; pointer-events: none; }
+  .ember {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--ember);
+    box-shadow: 0 0 8px 2px rgba(255, 140, 50, .75);
+    opacity: 0;
+  }
+  .ember-1 { left: 34.5%; top: 80.5%; }
+  .ember-2 { left: 47.3%; top: 91.5%; }
+  .ember-3 { left: 27.3%; top: 68.3%; }
+  .ember-4 { left: 41.8%; top: 74.4%; }
+
+  .phx-lit .phx-flare { animation: phx-flare 2.8s ease-out both; }
+  .phx-lit .phx-img { animation: phx-glow 2.8s ease-out both; }
+  .phx-lit .site-header .perch { animation: phx-perch 2.6s ease-out both; }
+  .phx-lit .ember-1 { animation: phx-rise-1 2.6s ease-out .1s both; }
+  .phx-lit .ember-2 { animation: phx-rise-2 3s ease-out .35s both; }
+  .phx-lit .ember-3 { animation: phx-rise-2 3s ease-out .6s both; }
+  .phx-lit .ember-4 { animation: phx-rise-1 2.6s ease-out .85s both; }
+  .phx-lit .ghost { animation: phx-ghost 3s ease-out both; }
+
+  @keyframes phx-flare {
+    0% { opacity: 0; transform: scale(.75); }
+    22% { opacity: .7; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.3); }
+  }
+  @keyframes phx-glow {
+    0% { filter: brightness(1) drop-shadow(0 6px 14px rgba(255, 111, 0, .22)); }
+    40% { filter: brightness(1.16) drop-shadow(0 8px 18px rgba(255, 150, 60, .5)); }
+    100% { filter: brightness(1) drop-shadow(0 6px 14px rgba(255, 111, 0, .22)); }
+  }
+  @keyframes phx-perch {
+    0% { opacity: 0; transform: scaleX(.05); }
+    30% { opacity: .9; }
+    100% { opacity: 0; transform: scaleX(1); }
+  }
+  @keyframes phx-rise-1 {
+    0% { opacity: 0; transform: none; }
+    16% { opacity: .9; }
+    100% { opacity: 0; transform: translate(20px, -120px) scale(.4); }
+  }
+  @keyframes phx-rise-2 {
+    0% { opacity: 0; transform: none; }
+    16% { opacity: .9; }
+    100% { opacity: 0; transform: translate(-12px, -150px) scale(.4); }
+  }
+  @keyframes phx-ghost {
+    0% { opacity: var(--ghost-rest); filter: brightness(1); }
+    35% { opacity: var(--ghost-peak); filter: brightness(1.12); }
+    100% { opacity: var(--ghost-rest); filter: brightness(1); }
+  }
+</style>
 
 <script>
-  const mobileMenuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  
-  mobileMenuButton?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const phoenix = document.querySelector<HTMLAnchorElement>('[data-phoenix]');
+  const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+  let litTimer: number | undefined;
+
+  function ignite() {
+    if (reducedMotion.matches || !header || !phoenix) return;
+    // Start the streak under the bird, wherever the layout has put it.
+    const headerBox = header.getBoundingClientRect();
+    const birdBox = phoenix.getBoundingClientRect();
+    const x = ((birdBox.left + birdBox.width * 0.55 - headerBox.left) / headerBox.width) * 100;
+    header.style.setProperty('--perch-x', `${x.toFixed(2)}%`);
+    root.classList.remove('phx-lit');
+    void root.offsetWidth; // restart the animations
+    root.classList.add('phx-lit');
+    window.clearTimeout(litTimer);
+    litTimer = window.setTimeout(() => root.classList.remove('phx-lit'), 4200);
+  }
+
+  phoenix?.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Elsewhere the link simply goes to Home, which lights the phoenix on arrival.
+    if (!isHome) return;
+    event.preventDefault();
+    if (window.location.hash) window.history.replaceState(null, '', '/');
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    ignite();
   });
-  
-  // Close mobile menu when clicking outside
-  document.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement;
-    if (!mobileMenuButton?.contains(target) && !mobileMenu?.contains(target)) {
-      mobileMenu?.classList.add('hidden');
+
+  if (isHome) ignite();
+
+  // Phone menu
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menuPanel = document.querySelector<HTMLElement>('[data-menu-panel]');
+
+  function setMenu(open: boolean) {
+    if (!menuButton || !menuPanel) return;
+    menuPanel.hidden = !open;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  menuButton?.addEventListener('click', () => setMenu(menuPanel?.hidden ?? false));
+  // Close the menu when keyboard focus moves on past it.
+  for (const element of [menuButton, menuPanel]) {
+    element?.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (next && !menuPanel?.contains(next) && !menuButton?.contains(next)) setMenu(false);
+    });
+  }
+  menuPanel?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuPanel && !menuPanel.hidden) {
+      setMenu(false);
+      menuButton?.focus();
     }
   });
-
-  const updateHeaderLogo = () => {
-    const img = document.querySelector('img[data-site-logo]') as HTMLImageElement | null;
-    if (!img) return;
-    const isDark = document.documentElement.classList.contains('dark');
-    const lightSrc = img.dataset.logoLight;
-    const darkSrc = img.dataset.logoDark;
-    if (!lightSrc || !darkSrc) return;
-    img.src = isDark ? darkSrc : lightSrc;
-  };
-
-  document.addEventListener('DOMContentLoaded', updateHeaderLogo);
-  window.addEventListener('themechange', updateHeaderLogo as EventListener);
-  window.addEventListener('storage', (e) => {
-    if (e.key === 'theme') updateHeaderLogo();
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (menuPanel && !menuPanel.hidden && !menuPanel.contains(target) && !menuButton?.contains(target)) setMenu(false);
+  });
+  window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => {
+    if (event.matches) setMenu(false);
   });
 </script>

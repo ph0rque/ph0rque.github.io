@@ -1,11 +1,32 @@
 {
   "title": "DealDone",
-  "description": "A desktop app that automates M&A document management with intelligent categorization, analysis, and template-based insights for business acquisitions.",
-  "fullDescription": "DealDone is a desktop application designed to streamline the complex document management process in business acquisitions and M&A deals. Upon installation, it creates an organized folder structure on your desktop where you can store template files. When you drag and drop deal documents into the designated folder, DealDone automatically categorizes them - NDAs go to the legal folder, financial statements to the financial folder, and CIMs to the general folder. The app analyzes these documents in the background, populating your templates with extracted data and saving the results to an analysis folder with confidence levels that improve over time. As you add more documents from sellers or brokers, DealDone continuously updates its analysis. You can manually edit the auto-filled templates, and the system learns from your corrections.",
+  "summary": "A desktop app for M&A professionals. Drop documents into a folder; it files them, analyzes them, fills your templates and learns from corrections.",
+  "lede": "DealDone is a desktop app that turns the paperwork of buying a business into a folder that sorts itself and fills in your templates.",
+  "description": "DealDone, a desktop app for M&A built solo at Gauntlet AI: drop deal documents into a folder and it files them, analyzes them and fills your templates.",
+  "week": 3,
+  "sections": [
+    {
+      "heading": "The problem",
+      "body": "An acquisition arrives as a blizzard of NDAs, financial statements and CIMs. Someone has to sort them, read them and copy the numbers into templates. Traditionally, that someone is you."
+    },
+    {
+      "heading": "What I built",
+      "body": "I built it solo in Go and Wails, with a TypeScript front end. Drop documents into a folder on your desktop; NDAs go to legal, financial statements to financial, CIMs to general, and your templates fill themselves in."
+    },
+    {
+      "heading": "How it learns",
+      "body": "It analyzes documents in the background, fills your templates with what it finds and says how confident it is. Correct it and it learns; the confidence improves over time."
+    }
+  ],
   "technologies": ["Desktop App", "Go", "Wails", "TypeScript"],
   "url": "https://youtu.be/zXg6QE4_PqQ",
   "urlType": "video",
-  "featured": true,
+  "cover": {
+    "src": "../../assets/projects/dealdone.jpg",
+    "alt": "DealDone folder window on a desktop",
+    "shape": "wide",
+    "glow": "violet"
+  },
   "order": 3,
   "publishedAt": "2025-07-06"
 }

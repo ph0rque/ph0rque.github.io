@@ -66,8 +66,8 @@ test.describe('Dark Mode Toggle', () => {
     // Navigate to the home page
     await page.goto('/');
     
-    // The mobile theme toggle should be visible
-    const mobileThemeToggle = page.locator('[data-theme-toggle]').nth(1);
+    // The header keeps one theme switch, visible at every width
+    const mobileThemeToggle = page.locator('[data-theme-toggle]').first();
     await expect(mobileThemeToggle).toBeVisible();
     
     // Click the mobile toggle

@@ -1,11 +1,32 @@
 {
   "title": "MakeDealCRM",
-  "description": "A specialized CRM system designed for solo dealmakers and micro-PE investors, using deal-centric architecture.",
-  "fullDescription": "MakeDealCRM is a specialized CRM system designed specifically for solo dealmakers including business buyers, micro-PE investors, and search fund principals. Built around the Deal as the central object rather than traditional CRM modules, it streamlines the entire acquisition lifecycle from sourcing through post-acquisition management. Key features include auto-capture of deals from multiple sources (email, CSV, Chrome extension), an 11-stage visual pipeline with time-in-stage tracking, personal due-diligence checklist templates with progress tracking, simplified stakeholder management with role-based organization, and a comprehensive financial valuation hub with real-time calculations and comparables analysis. The system is designed for single operators to efficiently manage multiple deals without administrative overhead, featuring mobile optimization, one-click AWS deployment.",
+  "summary": "For the lone dealmaker, a CRM built around the deal, not the Rolodex. Email, CSV and Chrome capture, an 11-stage pipeline, diligence checklists, valuations.",
+  "lede": "MakeDealCRM is a CRM for people who buy businesses alone, organized around the deal rather than the contact, because the deal is the point.",
+  "description": "MakeDealCRM, a deal-centered CRM for solo business buyers, built at Gauntlet AI: deal capture, an 11-stage pipeline, diligence checklists and a valuation hub.",
+  "week": 6,
+  "sections": [
+    {
+      "heading": "The problem",
+      "body": "Traditional CRMs are built for sales teams with administrators. A solo business buyer, micro-PE investor or search fund principal has many deals, no staff and no patience for modules."
+    },
+    {
+      "heading": "What I built",
+      "body": "I built it solo in PHP 7.4, MySQL and Elasticsearch, with Smarty and Bootstrap: deal capture from email, CSV and a Chrome extension, an 11-stage pipeline that tracks time in each stage, and one-click deployment to AWS."
+    },
+    {
+      "heading": "Why the deal",
+      "body": "Everything hangs off the deal: due-diligence checklists with progress tracking, stakeholders organized by role, and a valuation hub with live calculations and comparables. One operator, many deals, no overhead."
+    }
+  ],
   "technologies": ["MySQL", "Elasticsearch", "PHP 7.4", "Smarty", "Bootstrap"],
   "url": "https://youtu.be/JVC83Sw984o",
   "urlType": "video",
-  "featured": false,
+  "cover": {
+    "src": "../../assets/projects/makedealcrm.jpg",
+    "alt": "MakeDealCRM deployment progress screen",
+    "shape": "wide",
+    "glow": "violet"
+  },
   "order": 6,
   "publishedAt": "2025-07-27"
 }

@@ -1,11 +1,32 @@
 {
   "title": "CutFill",
-  "description": "A sophisticated 3D interactive educational game teaching cut-and-fill earthworks principles through realistic terrain manipulation and collaborative multiplayer gameplay.",
-  "fullDescription": "CutFill is a browser-based 3D game designed to teach cut-and-fill earthworks principles through hands-on terrain manipulation. Built during Week 5 of the Gauntlet AI intensive program and enhanced with ongoing refinements, this project demonstrates rapid prototyping and production-quality software development using modern web technologies. The game features realistic 3D terrain manipulation volume operations, requiring players to balance cut and fill operations to maintain volume equilibrium. The planning workflow allows users to plan operations with visual overlays before execution, providing an educational focus on real-world engineering principles through hands-on simulation.",
+  "summary": "A 3D browser game that teaches cut-and-fill earthworks, a subject long denied its glamour. Reshape terrain, balance volumes, plan with overlays, in multiplayer.",
+  "lede": "CutFill is a 3D browser game that teaches earthworks, the art of moving dirt from where it is to where it should be, without renting an excavator.",
+  "description": "CutFill, a 3D browser game built solo at Gauntlet AI that teaches cut-and-fill earthworks: reshape terrain, balance volumes and plan with overlays.",
+  "week": 5,
+  "sections": [
+    {
+      "heading": "The problem",
+      "body": "Cut-and-fill is how building sites and roads are made level, and it is usually learned from textbooks, spreadsheets or expensive mistakes on site."
+    },
+    {
+      "heading": "What I built",
+      "body": "I built it solo in TypeScript with Three.js, WebGL, Vite and Supabase. Players reshape realistic 3D terrain, plan operations with visual overlays and balance cut against fill, together in multiplayer."
+    },
+    {
+      "heading": "How it teaches",
+      "body": "Players must balance cut against fill to keep the volumes even, so the engineering principle is felt rather than memorized. Balancing the earth turns out to be satisfying."
+    }
+  ],
   "technologies": ["Web App", "Supabase", "Three.js", "WebGL", "Vite", "TypeScript"],
   "url": "https://youtu.be/BDOU-5zT1ik",
   "urlType": "video",
-  "featured": false,
+  "cover": {
+    "src": "../../assets/projects/cutfill.jpg",
+    "alt": "CutFill 3D terrain with volume labels",
+    "shape": "wide",
+    "glow": "amber"
+  },
   "order": 5,
   "publishedAt": "2025-07-20"
 }
