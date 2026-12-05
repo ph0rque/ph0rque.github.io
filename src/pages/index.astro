@@ -59,7 +59,7 @@ const stats = [
         <p class="work-note">Six apps from ten weeks at Gauntlet AI, published in June and July 2025. Five have demo videos. One prefers slides.</p>
       </div>
       <div class="grid">
-        {projects.map((project, index) => <ProjectCard project={project} eager={index < 2} />)}
+        {projects.map((project) => <ProjectCard project={project} />)}
       </div>
     </section>
   </main>

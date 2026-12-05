@@ -64,6 +64,33 @@ test.describe('Redesign', () => {
     await expect(page.getByLabel('Your email')).toHaveAttribute('type', 'email');
   });
 
+  test('the contact form rejects blank fields and holds them while sending', async ({ page }) => {
+    let posts = 0;
+    let release!: () => void;
+    const sent = new Promise<void>((resolve) => (release = resolve));
+    await page.route('https://formspree.io/**', async (route) => {
+      posts += 1;
+      await sent;
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    });
+    await page.goto('/contact/');
+    await page.getByLabel('Name').fill('   ');
+    await page.getByLabel('Your email').fill('reader@example.com');
+    await page.getByLabel('Message').fill('Hello');
+    await page.getByRole('button', { name: 'Dispatch message' }).click();
+    expect(posts).toBe(0);
+    expect(await page.getByLabel('Name').evaluate((el: HTMLInputElement) => el.validity.valid)).toBe(false);
+
+    await page.getByLabel('Name').fill('Reader');
+    await page.getByRole('button', { name: 'Dispatch message' }).click();
+    await expect(page.getByLabel('Message')).toHaveJSProperty('readOnly', true);
+    release();
+    await expect(page.getByRole('status')).toContainText('Message dispatched');
+    await expect(page.getByLabel('Message')).toHaveValue('');
+    await expect(page.getByLabel('Message')).toHaveJSProperty('readOnly', false);
+    expect(posts).toBe(1);
+  });
+
   test('the phoenix goes home and glows without moving', async ({ page }) => {
     await page.goto('/about/');
     await page.locator('[data-phoenix]').click();
@@ -71,6 +98,8 @@ test.describe('Redesign', () => {
     const bird = page.locator('[data-phoenix] img:visible');
     const before = await bird.boundingBox();
     await page.locator('[data-phoenix]').click();
+    await expect(page.locator('html')).toHaveClass(/phx-lit/);
+    await expect(bird).toHaveCSS('animation-name', 'phx-glow');
     await page.waitForTimeout(600);
     const during = await bird.boundingBox();
     expect(during).toEqual(before);

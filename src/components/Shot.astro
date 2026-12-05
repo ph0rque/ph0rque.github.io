@@ -23,8 +23,8 @@ const widths = [...steps.filter((w) => w < src.width), src.width];
 const sizes =
   context === 'card'
     ? shape === 'wide'
-      ? '(max-width: 1131px) calc(84vw - 54px), 530px'
-      : '(max-width: 1131px) 50vw, 320px'
+      ? '(max-width: 891px) calc(84vw - 54px), (max-width: 1343px) calc(42vw - 39px), 530px'
+      : '(max-width: 891px) calc(50vw - 32px), (max-width: 1343px) calc(25vw - 23px), 320px'
     : shape === 'wide'
       ? '(max-width: 1344px) 72vw, 922px'
       : '(max-width: 1344px) 41vw, 530px';
