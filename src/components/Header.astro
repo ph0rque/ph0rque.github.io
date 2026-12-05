@@ -7,9 +7,9 @@ const isHome = path === '/';
 const section = path.startsWith('/work/') ? 'work' : path.startsWith('/about') ? 'about' : path.startsWith('/contact') ? 'contact' : null;
 
 const links = [
-  { key: 'work', label: 'Work', href: isHome ? '#work' : '/#work' },
   { key: 'about', label: 'About', href: '/about/' },
   { key: 'contact', label: 'Contact', href: '/contact/' },
+  { key: 'work', label: 'Work', href: isHome ? '#work' : '/#work' },
 ];
 
 // A project page sits inside Work, so Work is marked as the current section there.
