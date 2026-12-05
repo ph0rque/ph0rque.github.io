@@ -82,8 +82,11 @@ test.describe('Redesign', () => {
     expect(await page.getByLabel('Name').evaluate((el: HTMLInputElement) => el.validity.valid)).toBe(false);
 
     await page.getByLabel('Name').fill('Reader');
-    await page.getByRole('button', { name: 'Dispatch message' }).click();
+    await page.getByRole('button', { name: 'Dispatch message' }).focus();
+    await page.keyboard.press('Enter');
     await expect(page.getByLabel('Message')).toHaveJSProperty('readOnly', true);
+    await expect(page.getByRole('status')).toHaveText('Dispatching your message…');
+    expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe('Dispatching…');
     release();
     await expect(page.getByRole('status')).toContainText('Message dispatched');
     await expect(page.getByLabel('Message')).toHaveValue('');
@@ -132,6 +135,41 @@ test.describe('Redesign', () => {
       await page.locator('[data-theme-toggle]').click();
       expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(!before);
     }
+  });
+
+  test('the home grid has two columns on wide screens, as on the canvas', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const tops = await page.locator('#work a[href^="/work/"]').evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().top)));
+    expect(tops[0]).toBe(tops[1]);
+    expect(tops[2]).toBeGreaterThan(tops[1]);
+  });
+
+  test('the phone menu lives inside the main navigation and every page fits 320px', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/about/');
+    await page.getByRole('button', { name: 'Open menu' }).click();
+    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Contact' })).toBeVisible();
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const path of pages) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320);
+    }
+  });
+
+  test('the theme switch names the theme it turns on', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    const toggle = page.locator('[data-theme-toggle]');
+    await expect(toggle).toHaveAttribute('aria-label', 'Switch to dark theme');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-label', 'Switch to light theme');
+  });
+
+  test('the bird and the name are one link home', async ({ page }) => {
+    await page.goto('/contact/');
+    await expect(page.locator('header a[href="/"]')).toHaveCount(1);
+    await expect(page.locator('header a[href="/"]')).toHaveAccessibleName('Andrew Shindyapin, home');
   });
 
   test('robots.txt and the sitemap are published', async ({ request }) => {

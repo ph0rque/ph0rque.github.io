@@ -44,7 +44,7 @@
   --pill-shadow: 0 8px 24px rgba(14, 19, 36, .22);
   --play-shadow: 0 16px 40px rgba(14, 19, 36, .22);
 
-  --field-border: rgba(14, 19, 36, .24);
+  --field-border: rgba(14, 19, 36, .46);
   --field-bg: rgba(14, 19, 36, .03);
 
   --flare-core: rgba(255, 170, 80, .55);
@@ -100,7 +100,7 @@
   --pill-shadow: 0 8px 24px rgba(0, 0, 0, .4);
   --play-shadow: 0 16px 40px rgba(0, 0, 0, .4);
 
-  --field-border: rgba(244, 241, 234, .2);
+  --field-border: rgba(244, 241, 234, .36);
   --field-bg: rgba(244, 241, 234, .05);
 
   --flare-core: rgba(255, 206, 130, .5);

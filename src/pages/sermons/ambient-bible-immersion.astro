@@ -9,6 +9,7 @@ import { Content as RussianOutline } from '../../sermons/ambient-bible-immersion
 <BaseLayout
   title="Ambient Bible Immersion - Andrew Shindyapin"
   description="Sermon outlines in English and Russian, Professor Horner's Bible reading system, and resources for regular Bible reading."
+  type="article"
 >
   <Header />
 
@@ -261,7 +262,13 @@ import { Content as RussianOutline } from '../../sermons/ambient-bible-immersion
   }
 
   @media print {
-    :global(body) { background: white !important; color: black !important; }
+    /* Print dark text on white paper, whatever the screen theme */
+    :global(html:root), :global(html:root.dark) {
+      --bg: #fff; --fg: #111; --fg-strong: #222; --fg-muted: #333; --fg-quiet: #333; --fg-chip: #222;
+      --accent: #222; --tint: #eee; --line: #ccc;
+      color-scheme: light;
+    }
+    :global(html), :global(body) { background: white !important; color: black !important; }
     :global(body > header), :global(body > footer), :global(.skip-link), .language-tabs { display: none !important; }
     .sermon-page { width: 100%; max-width: none; padding: 0; }
     .sermon-page, :global(.dark) .sermon-page { --muted: #333; --link: #222; --rule: #ccc; }

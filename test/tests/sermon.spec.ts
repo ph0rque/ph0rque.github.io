@@ -99,6 +99,9 @@ test.describe('Ambient Bible Immersion', () => {
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('.resource-list a').first()).toHaveCSS('color', 'rgb(34, 34, 34)');
     await expect(page.locator('.resource-list p').first()).toHaveCSS('color', 'rgb(51, 51, 51)');
+    await expect(page.locator('.file-type')).toHaveCSS('color', 'rgb(34, 34, 34)');
+    await expect(page.locator('h1')).toHaveCSS('color', 'rgb(34, 34, 34)');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(page.getByRole('tablist')).toBeHidden();
   });
 
