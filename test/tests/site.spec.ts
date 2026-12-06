@@ -124,7 +124,7 @@ test.describe('Redesign', () => {
   test('statement icons stay attached to their words', async ({ page }) => {
     await page.goto('/');
     const words = page.locator('.statement .kw');
-    await expect(words).toHaveText(['unreasonable', 'rocket', 'materials']);
+    await expect(words).toHaveText(['unreasonable', 'government', 'rocket', 'materials']);
     for (const word of await words.all()) {
       await expect(word).toHaveCSS('white-space', 'nowrap');
     }

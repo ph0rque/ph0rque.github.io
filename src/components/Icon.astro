@@ -1,6 +1,6 @@
 ---
 /** Small line icons used across the site. All are decorative (aria-hidden). */
-export type IconName = 'arrow-up-right' | 'play' | 'slides' | 'sun' | 'moon' | 'menu' | 'close' | 'bolt' | 'rocket' | 'atom';
+export type IconName = 'arrow-up-right' | 'play' | 'slides' | 'sun' | 'moon' | 'menu' | 'close' | 'bolt' | 'rocket' | 'atom' | 'landmark';
 
 export interface Props {
   name: IconName;
@@ -38,6 +38,9 @@ const dim = typeof size === 'number' ? `${size}` : size;
 )}
 {name === 'rocket' && (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 2.6 4.5 6 4.5 9.6V16h-9v-3.4C7.5 9 9 5.6 12 3z" /><path d="M9.5 16l-1.8 4M14.5 16l1.8 4M12 16v4" /><circle cx="12" cy="10" r="1.6" /></svg>
+)}
+{name === 'landmark' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 9.5L12 4l8.5 5.5z" /><path d="M6.5 12.5v5M12 12.5v5M17.5 12.5v5" /><path d="M4 20.5h16" /></svg>
 )}
 {name === 'atom' && (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="12" rx="9" ry="3.8" /><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" /><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" /><circle cx="12" cy="12" r="1.2" fill="currentColor" /></svg>
