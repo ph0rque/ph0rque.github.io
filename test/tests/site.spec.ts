@@ -1,12 +1,14 @@
 import { test, expect } from '@playwright/test';
 
+const solo = 'I built it solo';
+
 const projects = [
-  { slug: 'wordwise', title: 'WordWise', closing: 'The app has since been retired. The demo survives.' },
-  { slug: 'snapameal', title: 'SnapAMeal', closing: 'The app has since been retired. The demo survives.' },
-  { slug: 'dealdone', title: 'DealDone', closing: 'The app has since been retired. The demo survives.' },
-  { slug: 'aigentpro', title: 'AigentPro', closing: 'The app has since been retired. The slides survive.' },
-  { slug: 'cutfill', title: 'CutFill', closing: 'The app has since been retired. The demo survives.' },
-  { slug: 'makedealcrm', title: 'MakeDealCRM', closing: 'The app has since been retired. The demo survives.' },
+  { slug: 'wordwise', title: 'WordWise', credit: solo, closing: 'The app has since been retired. The demo survives.' },
+  { slug: 'snapameal', title: 'SnapAMeal', credit: solo, closing: 'The app has since been retired. The demo survives.' },
+  { slug: 'dealdone', title: 'DealDone', credit: solo, closing: 'The app has since been retired. The demo survives.' },
+  { slug: 'aigentpro', title: 'AigentPro', credit: 'We built it as a team of four, myself included', closing: 'The app has since been retired. The slides survive.' },
+  { slug: 'cutfill', title: 'CutFill', credit: solo, closing: 'The app has since been retired. The demo survives.' },
+  { slug: 'makedealcrm', title: 'MakeDealCRM', credit: solo, closing: 'The app has since been retired. The demo survives.' },
 ];
 
 const pages = ['/', '/about/', '/contact/', ...projects.map((p) => `/work/${p.slug}/`), '/sermons/', '/sermons/ambient-bible-immersion/'];
@@ -26,12 +28,12 @@ test.describe('Redesign', () => {
     expect(descriptions.size).toBe(pages.length);
   });
 
-  test('each project has its own page, built solo, with no live or code links', async ({ page }) => {
+  test('each project has its own page, credits who built it, and has no live or code links', async ({ page }) => {
     for (const [index, project] of projects.entries()) {
       const response = await page.goto(`/work/${project.slug}/`);
       expect(response?.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.title);
-      await expect(page.locator('main')).toContainText('I built it solo');
+      await expect(page.locator('main')).toContainText(project.credit);
       await expect(page.locator('main')).toContainText(project.closing);
       await expect(page.locator('main')).not.toContainText(/result/i);
       await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);

@@ -2,7 +2,7 @@
   "title": "AigentPro",
   "summary": "For real estate professionals: offer preparation, AI negotiation strategy, GPT-4 cover letters, secure document sharing and client onboarding. Works offline, unlike most negotiators.",
   "lede": "AigentPro is a desktop app for real estate agents that prepares the offer, drafts the cover letter and proposes a negotiation strategy before the coffee is cold.",
-  "description": "AigentPro, a desktop app for real estate agents built solo at Gauntlet AI: offer preparation, GPT-4 cover letters, negotiation strategy and secure sharing.",
+  "description": "AigentPro, a desktop app for real estate agents built by a team of four at Gauntlet AI: offer preparation, GPT-4 cover letters and negotiation strategy.",
   "week": 4,
   "sections": [
     {
@@ -10,8 +10,8 @@
       "body": "A competitive offer is part paperwork, part persuasion and part strategy, usually assembled late at night from several different tools. Agents need one place that does all three."
     },
     {
-      "heading": "What I built",
-      "body": "I built it solo as an Electron app in TypeScript, React and Firebase, with agent verification, client onboarding, branded document management and secure sharing with granular permissions."
+      "heading": "What we built",
+      "body": "We built it as a team of four, myself included: an Electron app in TypeScript, React and Firebase, with agent verification, client onboarding, branded document management and secure sharing with granular permissions."
     },
     {
       "heading": "How the AI helps",
