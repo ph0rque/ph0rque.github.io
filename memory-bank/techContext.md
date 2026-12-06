@@ -3,7 +3,7 @@
 ## Stack
 - **Framework**: Astro
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS
+- **Styling**: Plain CSS: design tokens and shared styles in `src/styles/global.css`, scoped `<style>` blocks in each component
 - **Interactive**: React (or Preact)
 - **Package Manager**: npm
 

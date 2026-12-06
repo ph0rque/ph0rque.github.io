@@ -29,6 +29,16 @@ import Icon from './Icon.astro';
 </style>
 
 <script>
+  // Name the switch after the theme it turns on, so screen readers hear the current state.
+  function labelSwitches() {
+    const label = document.documentElement.classList.contains('dark') ? 'Switch to light theme' : 'Switch to dark theme';
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+  }
+  labelSwitches();
+
   document.addEventListener('click', (event) => {
     const button = (event.target as HTMLElement | null)?.closest('[data-theme-toggle]');
     if (!button) return;
@@ -40,6 +50,7 @@ import Icon from './Icon.astro';
     } catch {
       // Storage can be unavailable (private mode); the switch still works for this page.
     }
+    labelSwitches();
     window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
   });
 </script>

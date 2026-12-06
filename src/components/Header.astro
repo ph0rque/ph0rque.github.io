@@ -3,58 +3,52 @@ import ThemeToggle from './ThemeToggle.astro';
 import Icon from './Icon.astro';
 
 const path = Astro.url.pathname.replace(/index\.html$/, '');
-const isSermonPage = path === '/sermons' || path.startsWith('/sermons/');
 const isHome = path === '/';
 const section = path.startsWith('/work/') ? 'work' : path.startsWith('/about') ? 'about' : path.startsWith('/contact') ? 'contact' : null;
 
 const links = [
-  { key: 'work', label: 'Work', href: isHome ? '#work' : '/#work' },
   { key: 'about', label: 'About', href: '/about/' },
   { key: 'contact', label: 'Contact', href: '/contact/' },
+  { key: 'work', label: 'Work', href: isHome ? '#work' : '/#work' },
 ];
 
 // A project page sits inside Work, so Work is marked as the current section there.
 const current = (key: string) => (section === key ? (key === 'work' ? 'true' : 'page') : undefined);
 ---
 
-{!isSermonPage && (
-  <>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" data-site-header lang="en">
-      <div class="row">
-        <div class="brand">
-          <a class="phx" href="/" aria-label="Andrew Shindyapin, home" data-phoenix>
-            <span class="phx-flare" aria-hidden="true"></span>
-            <img class="phx-img phx-on-light" src="/logo.svg" alt="" width="107" height="160" decoding="async" />
-            <img class="phx-img phx-on-dark" src="/logo-dark.svg" alt="" width="107" height="160" decoding="async" />
-            <span class="phx-embers" aria-hidden="true">
-              <span class="ember ember-1"></span>
-              <span class="ember ember-2"></span>
-              <span class="ember ember-3"></span>
-              <span class="ember ember-4"></span>
-            </span>
-          </a>
-          <a class="name" href="/" tabindex="-1">
-            <span class="name-full">Andrew Shindyapin</span>
-            <span class="name-short" aria-hidden="true">Andrew</span>
-          </a>
-        </div>
+<a class="skip-link" href="#main" lang="en">Skip to content</a>
+<header class="site-header" data-site-header lang="en">
+  <div class="row">
+    <a class="brand" href="/" aria-label="Andrew Shindyapin, home" data-phoenix>
+      <span class="phx">
+        <span class="phx-flare" aria-hidden="true"></span>
+        <img class="phx-img phx-on-light" src="/logo.svg" alt="" width="107" height="160" decoding="async" />
+        <img class="phx-img phx-on-dark" src="/logo-dark.svg" alt="" width="107" height="160" decoding="async" />
+        <span class="phx-embers" aria-hidden="true">
+          <span class="ember ember-1"></span>
+          <span class="ember ember-2"></span>
+          <span class="ember ember-3"></span>
+          <span class="ember ember-4"></span>
+        </span>
+      </span>
+      <span class="name" aria-hidden="true">
+        <span class="name-full">Andrew Shindyapin</span>
+        <span class="name-short">Andrew</span>
+      </span>
+    </a>
 
-        <nav class="nav" aria-label="Main">
-          <ul class="nav-links">
-            {links.map((link) => (
-              <li><a href={link.href} aria-current={current(link.key)}>{link.label}</a></li>
-            ))}
-          </ul>
-          <span class="nav-gap" aria-hidden="true"></span>
-          <ThemeToggle />
-          <button type="button" class="menu-button" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-            <Icon name="menu" size={22} class="icon-open" />
-            <Icon name="close" size={22} class="icon-close" />
-          </button>
-        </nav>
-      </div>
-
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-links">
+        {links.map((link) => (
+          <li><a href={link.href} aria-current={current(link.key)}>{link.label}</a></li>
+        ))}
+      </ul>
+      <span class="nav-gap" aria-hidden="true"></span>
+      <ThemeToggle />
+      <button type="button" class="menu-button" data-menu-button aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <Icon name="menu" size={22} class="icon-open" />
+        <Icon name="close" size={22} class="icon-close" />
+      </button>
       <div id="site-menu" class="menu-panel" data-menu-panel hidden>
         <ul>
           {links.map((link) => (
@@ -62,11 +56,11 @@ const current = (key: string) => (section === key ? (key === 'work' ? 'true' : '
           ))}
         </ul>
       </div>
+    </nav>
+  </div>
 
-      <span class="perch" aria-hidden="true"></span>
-    </header>
-  </>
-)}
+  <span class="perch" aria-hidden="true"></span>
+</header>
 
 <style>
   .site-header {
@@ -91,11 +85,26 @@ const current = (key: string) => (section === key ? (key === 'work' ? 'true' : '
     gap: 16px;
   }
 
+  /* The bird and the name form one link home. */
   .brand {
+    position: relative;
     display: flex;
     align-items: flex-end;
     gap: 14px;
     min-width: 0;
+    color: var(--fg);
+    text-decoration: none;
+    border-radius: 14px;
+  }
+  .brand:hover { color: var(--fg); }
+  /* The bird's box starts above the page, so the focus ring is drawn around the visible part. */
+  .brand:focus-visible { outline: none; }
+  .brand:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 20px -8px 4px -6px;
+    border-radius: 14px;
+    outline: 2px solid var(--accent);
   }
 
   /*
@@ -109,7 +118,6 @@ const current = (key: string) => (section === key ? (key === 'work' ? 'true' : '
     width: 107px;
     height: 160px;
     margin-bottom: -56px;
-    border-radius: 12px;
   }
 
   .phx-img {
@@ -121,17 +129,7 @@ const current = (key: string) => (section === key ? (key === 'work' ? 'true' : '
     filter: drop-shadow(0 6px 14px rgba(255, 111, 0, .22));
     transition: filter .3s;
   }
-  /* The bird's box starts above the page, so the focus ring is drawn around the visible part. */
-  .phx:focus-visible { outline: none; }
-  .phx:focus-visible::after {
-    content: '';
-    position: absolute;
-    inset: 20px -6px 4px;
-    border-radius: 14px;
-    outline: 2px solid var(--accent);
-    outline-offset: 0;
-  }
-  .phx:hover .phx-img { filter: brightness(1.08) drop-shadow(0 6px 14px rgba(255, 140, 50, .35)); }
+  .brand:hover .phx-img { filter: brightness(1.08) drop-shadow(0 6px 14px rgba(255, 140, 50, .35)); }
   .phx-on-dark { display: none; }
   :global(.dark) .phx-on-light { display: none; }
   :global(.dark) .phx-on-dark { display: block; }
@@ -141,11 +139,8 @@ const current = (key: string) => (section === key ? (key === 'work' ? 'true' : '
     font-size: 20px;
     font-weight: 600;
     line-height: 1.6;
-    color: var(--fg);
-    text-decoration: none;
     white-space: nowrap;
   }
-  .name:hover { color: var(--fg); }
   .name-short { display: none; }
 
   .nav {
@@ -222,15 +217,17 @@ const current = (key: string) => (section === key ? (key === 'work' ? 'true' : '
     .nav-links,
     .nav-gap { display: none; }
     .menu-button { display: inline-flex; }
-    .name-full {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
+    .name-full { display: none; }
     .name-short { display: inline; }
+  }
+  /* Fit the narrowest phones (320px) without sideways scrolling. */
+  @media (max-width: 400px) {
+    .row,
+    .brand { gap: 8px; }
+    .nav { gap: 2px; }
+  }
+  @media (max-width: 360px) {
+    .name { font-size: 18px; }
   }
   @media (min-width: 761px) {
     .menu-panel { display: none; }
@@ -323,14 +320,15 @@ const current = (key: string) => (section === key ? (key === 'work' ? 'true' : '
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   const phoenix = document.querySelector<HTMLAnchorElement>('[data-phoenix]');
+  const bird = phoenix?.querySelector<HTMLElement>('.phx');
   const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
   let litTimer: number | undefined;
 
   function ignite() {
-    if (reducedMotion.matches || !header || !phoenix) return;
+    if (reducedMotion.matches || !header || !bird) return;
     // Start the streak under the bird, wherever the layout has put it.
     const headerBox = header.getBoundingClientRect();
-    const birdBox = phoenix.getBoundingClientRect();
+    const birdBox = bird.getBoundingClientRect();
     const x = ((birdBox.left + birdBox.width * 0.55 - headerBox.left) / headerBox.width) * 100;
     header.style.setProperty('--perch-x', `${x.toFixed(2)}%`);
     root.classList.remove('phx-lit');

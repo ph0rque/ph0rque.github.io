@@ -3,7 +3,7 @@
 ## Architecture
 - **Static Site Generation (SSG)**: Astro builds the site to static HTML/CSS/JS for optimal performance.
 - **Component-Based**: UI is built using Astro components for layout and structure, and React/Preact for interactive elements like Modals.
-- **Styling**: Tailwind CSS is used for utility-first styling, ensuring consistency and ease of maintenance.
+- **Styling**: Plain CSS. Design tokens (colors, fonts, spacing) and shared styles live in `src/styles/global.css`; each component keeps its own scoped `<style>` block.
 
 ## Design Patterns
 - **Layouts**: `BaseLayout` wraps all pages to provide common structure (Head, Header, Footer).
@@ -14,7 +14,7 @@
 
 ## key Decisions
 - **Astro**: Chosen for performance and "islands architecture" where only interactive parts ship JS.
-- **Tailwind**: Chosen for rapid development and built-in dark mode support.
+- **No CSS framework**: Tailwind was removed in the canvas redesign; the theme switches by toggling a `dark` class on `<html>`, which swaps the design tokens.
 - **No Hero**: Strategic decision to put projects front and center.
 - **Video Thumbnails**: Prioritizing dynamic content over static screenshots.
 

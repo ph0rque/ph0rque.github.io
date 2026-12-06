@@ -1,6 +1,72 @@
-@import "tailwindcss";
+@layer base, components;
 
-@variant dark (&:where(.dark, .dark *));
+/*
+ * Reset: the parts of Tailwind CSS's Preflight (MIT License) that this site relies on.
+ * Component styles are unlayered, so they always win over the two layers here.
+ */
+@layer base {
+*,
+::before,
+::after,
+::backdrop {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+b, strong { font-weight: bolder; }
+
+ol, ul, menu { list-style: none; }
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  vertical-align: middle;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, select, optgroup, textarea {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+
+textarea { resize: vertical; }
+
+button,
+input:where([type='button'], [type='reset'], [type='submit']) {
+  appearance: button;
+}
+
+[hidden]:where(:not([hidden='until-found'])) { display: none !important; }
+}
 
 /*
  * Design tokens. Light is the default; `.dark` on <html> switches the theme.
@@ -44,7 +110,7 @@
   --pill-shadow: 0 8px 24px rgba(14, 19, 36, .22);
   --play-shadow: 0 16px 40px rgba(14, 19, 36, .22);
 
-  --field-border: rgba(14, 19, 36, .24);
+  --field-border: rgba(14, 19, 36, .46);
   --field-bg: rgba(14, 19, 36, .03);
 
   --flare-core: rgba(255, 170, 80, .55);
@@ -55,7 +121,7 @@
   /* The header's bottom line and the footer's top line: 2px, gold fading into #FF7A1F, 60% opacity. */
   --rule-gold: linear-gradient(90deg, rgba(255, 194, 119, .6), rgba(255, 122, 31, .6) 24%, rgba(255, 122, 31, .6));
 
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Instrument Serif', 'Old Standard TT', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --page-pad: 32px;
   --page-max: 1280px;
@@ -100,7 +166,7 @@
   --pill-shadow: 0 8px 24px rgba(0, 0, 0, .4);
   --play-shadow: 0 16px 40px rgba(0, 0, 0, .4);
 
-  --field-border: rgba(244, 241, 234, .2);
+  --field-border: rgba(244, 241, 234, .36);
   --field-bg: rgba(244, 241, 234, .05);
 
   --flare-core: rgba(255, 206, 130, .5);

@@ -1,7 +1,7 @@
 # Project Brief
 
 ## Overview
-A minimal, modern portfolio website to showcase projects created at Gauntlet AI, featuring video demonstrations and resource links. The site is built with Astro and Tailwind CSS, designed to be fast, responsive, and elegant.
+A minimal, modern portfolio website to showcase projects created at Gauntlet AI, featuring video demonstrations and resource links. The site is built with Astro and plain CSS, designed to be fast, responsive, and elegant.
 
 ## Core Goals
 - **Showcase Projects**: Display web, mobile, and desktop applications effectively using video thumbnails and modal details.
@@ -14,7 +14,7 @@ A minimal, modern portfolio website to showcase projects created at Gauntlet AI,
 - **Project Showcase**: Interactive cards with video previews and detailed modals.
 - **Navigation**: Fixed header with About/Contact links and theme toggle.
 - **Pages**: About (professional info), Contact (form).
-- **Tech Stack**: Astro, Tailwind CSS, TypeScript, React/Preact (interactive parts).
+- **Tech Stack**: Astro, plain CSS, TypeScript, React/Preact (interactive parts).
 
 ## Success Criteria
 - Fully responsive design across devices.

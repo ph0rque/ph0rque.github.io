@@ -15,7 +15,7 @@ const summaryId = `card-${project.id}-summary`;
 ---
 
 <a class="card" href={`/work/${project.id}/`} aria-labelledby={titleId} aria-describedby={summaryId}>
-  <Shot src={data.cover.src} alt={data.cover.alt} shape={data.cover.shape} glow={data.cover.glow} context="card" eager={eager}>
+  <Shot src={data.cover.src} alt="" shape={data.cover.shape} glow={data.cover.glow} context="card" eager={eager}>
     <span class="pill" aria-hidden="true">
       {data.urlType === 'video' ? <Icon name="play" size={14} /> : <Icon name="slides" size={16} />}
       {data.urlType === 'video' ? 'Watch the demo' : 'View the slides'}

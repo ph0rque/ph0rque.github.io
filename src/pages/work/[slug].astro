@@ -123,6 +123,11 @@ const meta = ['Gauntlet AI', `Week ${data.week}`, month];
     box-shadow: var(--play-shadow);
   }
   .play:hover { transform: translate(-50%, calc(-50% - 2px)); }
+  .play:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px var(--bg), var(--play-shadow);
+  }
 
   .sections {
     display: grid;

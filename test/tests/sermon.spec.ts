@@ -38,7 +38,7 @@ test.describe('Ambient Bible Immersion', () => {
     await expect(page.getByText('План, инструкции и десять списков для чтения.', { exact: false })).toBeVisible();
     await expect(page.getByText('Читайте или слушайте Библию.', { exact: true })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-    await expect(page.locator('body > header')).toHaveCount(0);
+    await expect(page.locator('body > header')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body > footer')).toHaveAttribute('lang', 'en');
     await expect(page).toHaveTitle('Ежедневное погружение в Библию - Andrew Shindyapin');
     await expect(russian).toHaveAttribute('aria-selected', 'true');
@@ -99,13 +99,16 @@ test.describe('Ambient Bible Immersion', () => {
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('.resource-list a').first()).toHaveCSS('color', 'rgb(34, 34, 34)');
     await expect(page.locator('.resource-list p').first()).toHaveCSS('color', 'rgb(51, 51, 51)');
+    await expect(page.locator('.file-type')).toHaveCSS('color', 'rgb(34, 34, 34)');
+    await expect(page.locator('h1')).toHaveCSS('color', 'rgb(34, 34, 34)');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(page.getByRole('tablist')).toBeHidden();
   });
 
-  test('hides the sermon header and links every footer to the homepage', async ({ page }) => {
+  test('shows the site header everywhere and links every footer to the homepage', async ({ page }) => {
     for (const path of [route, '/sermons', '/sermons/', '/', '/about/', '/contact/']) {
       await page.goto(path);
-      await expect(page.locator('body > header')).toHaveCount(path.startsWith('/sermons') ? 0 : 1);
+      await expect(page.locator('body > header')).toHaveCount(1);
       await expect(page.locator('footer').getByRole('link', { name: 'Andrew Shindyapin', exact: true })).toHaveAttribute(
         'href', 'https://andrew.shindyapin.com/',
       );

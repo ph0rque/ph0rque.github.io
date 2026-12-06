@@ -103,7 +103,7 @@ const formAction = 'https://formspree.io/f/xanbjpvz';
     overflow: hidden;
   }
   .send { align-self: flex-start; }
-  .send[disabled] { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
+  .send[aria-disabled='true'] { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
   .note {
     margin: 0;
     font-size: 15px;
@@ -123,7 +123,7 @@ const formAction = 'https://formspree.io/f/xanbjpvz';
   const status = form?.querySelector<HTMLElement>('[data-form-status]');
   const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const fields = Array.from(form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.input') ?? []);
-  const idleNote = status?.textContent ?? '';
+  let sending = false;
 
   // `required` accepts a field of spaces, so check for real content too.
   for (const field of fields) {
@@ -132,7 +132,7 @@ const formAction = 'https://formspree.io/f/xanbjpvz';
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!status || !button) return;
+    if (!status || !button || sending) return;
     const blank = fields.find((field) => field.value.trim() === '');
     if (blank) {
       blank.setCustomValidity('Please fill in this field.');
@@ -142,10 +142,14 @@ const formAction = 'https://formspree.io/f/xanbjpvz';
 
     const payload = new FormData(form);
     // Hold the fields while the message is in flight, so nothing typed now is lost or left unsent.
+    // The button stays enabled (aria-disabled), so keyboard focus is not thrown back to the page.
+    sending = true;
     for (const field of fields) field.readOnly = true;
-    button.disabled = true;
+    button.setAttribute('aria-disabled', 'true');
     button.textContent = 'Dispatching…';
     status.removeAttribute('data-state');
+    // A fresh status each time, so a repeated failure is announced again.
+    status.textContent = 'Dispatching your message…';
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -160,10 +164,10 @@ const formAction = 'https://formspree.io/f/xanbjpvz';
       status.textContent = 'The message did not go out. Please try again in a moment.';
       status.dataset.state = 'error';
     } finally {
+      sending = false;
       for (const field of fields) field.readOnly = false;
-      button.disabled = false;
+      button.removeAttribute('aria-disabled');
       button.textContent = 'Dispatch message';
-      if (status.dataset.state !== 'error' && status.dataset.state !== 'sent') status.textContent = idleNote;
     }
   });
 </script>
